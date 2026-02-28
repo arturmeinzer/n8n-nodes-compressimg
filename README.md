@@ -12,7 +12,7 @@ Follow the [installation guide](https://docs.n8n.io/integrations/community-nodes
 
 ## Credentials
 
-You need a CompressIMG API key. Get one at [compressimg.app/en/api-docs](https://compressimg.app/en/api-docs).
+You need a CompressIMG API key. Sign up at [compressimg.app](https://compressimg.app), then generate your API key in the [dashboard](https://compressimg.app/en/dashboard). See the [API documentation](https://compressimg.app/en/api-docs) for details.
 
 Add the API key in n8n under **Credentials > CompressIMG API**.
 

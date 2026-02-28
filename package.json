@@ -1,6 +1,6 @@
 {
 	"name": "n8n-nodes-compressimg",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"description": "n8n community node to compress images using the CompressIMG API",
 	"license": "MIT",
 	"homepage": "https://compressimg.app",
