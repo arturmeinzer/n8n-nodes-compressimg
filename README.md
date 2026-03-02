@@ -16,6 +16,23 @@ You need a CompressIMG API key. Sign up at [compressimg.app](https://compressimg
 
 Add the API key in n8n under **Credentials > CompressIMG API**.
 
+## Supported Formats
+
+| Format | Input | Output |
+|--------|-------|--------|
+| JPEG/JPG | Yes | Yes |
+| PNG | Yes | Yes |
+| WebP | Yes | Yes |
+| AVIF | Yes | Yes |
+| TIFF | Yes | Yes |
+| GIF | Yes | Yes |
+| HEIC/HEIF | Yes | Converted to JPEG |
+
+**Notes:**
+
+- **GIF** — Animated GIFs are compressed as a single frame. Animation is not preserved.
+- **HEIC/HEIF** — HEIC files (common on iPhones) are automatically converted to JPEG during compression.
+
 ## Operations
 
 ### Compress Image
@@ -28,7 +45,7 @@ Compress an image from a binary input.
 
 **Options:**
 
-- **Output Format** — Auto (keep original), PNG, JPEG, or WebP
+- **Convert to WebP** — Convert the output to WebP format for smaller file sizes (default: disabled)
 - **Remove Metadata** — Strip EXIF data from the output (default: enabled)
 - **Output Binary Field** — Name of the binary property for the result (default: `data`)
 

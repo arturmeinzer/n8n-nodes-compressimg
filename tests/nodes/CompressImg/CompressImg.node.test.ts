@@ -293,11 +293,11 @@ describe('CompressImg Node', () => {
 			expect(bodyStr).toContain('\r\n75\r\n');
 		});
 
-		it('should append outputFormat when set and not auto', async () => {
+		it('should send outputFormat=webp when convertToWebp is true', async () => {
 			const mock = createMockExecuteFunctions({
 				params: {
 					qualityPreset: '60',
-					options: { outputFormat: 'webp' },
+					options: { convertToWebp: true },
 				},
 			});
 
@@ -309,11 +309,11 @@ describe('CompressImg Node', () => {
 			expect(bodyStr).toContain('\r\nwebp\r\n');
 		});
 
-		it('should not append outputFormat when set to auto', async () => {
+		it('should not send outputFormat when convertToWebp is false', async () => {
 			const mock = createMockExecuteFunctions({
 				params: {
 					qualityPreset: '60',
-					options: { outputFormat: 'auto' },
+					options: { convertToWebp: false },
 				},
 			});
 

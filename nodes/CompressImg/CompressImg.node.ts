@@ -80,17 +80,11 @@ export class CompressImg implements INodeType {
 				default: {},
 				options: [
 					{
-						displayName: 'Output Format',
-						name: 'outputFormat',
-						type: 'options',
-						options: [
-							{ name: 'Auto (Keep Original)', value: 'auto' },
-							{ name: 'PNG', value: 'png' },
-							{ name: 'JPEG', value: 'jpg' },
-							{ name: 'WebP', value: 'webp' },
-						],
-						default: 'auto',
-						description: 'Format of the output image. Auto keeps the original format.',
+						displayName: 'Convert to WebP',
+						name: 'convertToWebp',
+						type: 'boolean',
+						default: false,
+						description: 'Whether to convert the output image to WebP format for smaller file sizes',
 					},
 					{
 						displayName: 'Remove Metadata',
@@ -138,8 +132,8 @@ export class CompressImg implements INodeType {
 				form.append('image', binaryBuffer, { filename: fileName, contentType: mimeType });
 				form.append('quality', String(quality));
 
-				if (options.outputFormat && options.outputFormat !== 'auto') {
-					form.append('outputFormat', options.outputFormat as string);
+				if (options.convertToWebp) {
+					form.append('outputFormat', 'webp');
 				}
 				if (options.removeMetadata !== undefined) {
 					form.append('removeMetadata', (options.removeMetadata as boolean) ? '1' : '0');
